@@ -1,160 +1,103 @@
-# Filière IRISI — Site Vitrine (TP9 React)
+# Filière IRISI — Site vitrine (TP9)
 
-Site vitrine de la filière **IRISI** (Ingénierie des Réseaux Informatiques et Systèmes d'Information), Faculté des Sciences et Techniques de Marrakech, Université Cadi Ayyad.
+Site vitrine de la filière **IRISI** (Ingénierie des Réseaux Informatiques et Systèmes d'Information), réalisé avec React, Vite, React Router et Bootstrap 5 dans le cadre du TP 9 de Développement Web Front-End à la FST Marrakech (année universitaire 2026–2027).
 
-Réalisé dans le cadre du **TP 9 — Ma première application React avec Bootstrap**, encadré par le Pr. Abdeslam Rehaimi, année universitaire 2026–2027.
+Le site présente les modules, l'emploi du temps, les activités et les clubs de la filière. Toutes les informations sont centralisées dans `src/data/filiere.js` : le design et les composants restent les mêmes, seules les données changent.
 
----
+## Aperçu
 
-## 📖 Aperçu
+![Page d'accueil](screenshots/accueil.png)
 
-Application **Single Page Application (SPA)** développée avec **React 19**, **Vite 8**, **React Router 8** et **Bootstrap 5.3**. Le site présente les modules, l'emploi du temps, les activités, les clubs et les coordonnées de la filière IRISI.
+![Page Modules](screenshots/modules.png)
 
-### Pages disponibles
+![Page Clubs](screenshots/clubs.png)
 
-| Route | Page | Description |
-|-------|------|-------------|
-| `/` | Accueil | Présentation, cours du jour, activités, accès rapides |
-| `/modules` | Modules | Tableau des modules avec recherche et filtre par semestre |
-| `/emploi` | Emploi du temps | Grille hebdomadaire avec mise en forme des TP |
-| `/activites` | Activités | Liste des événements de l'année universitaire |
-| `/clubs` | Clubs | Vie associative avec bouton d'inscription par club |
-| `/contact` | Contact | Formulaire contrôlé avec validation et coordonnées |
-| `*` | 404 | Page introuvable avec retour à l'accueil |
+Les autres captures (emploi du temps, activités, contact, page 404) sont dans le dossier `screenshots/`.
 
----
+## Pages
 
-## 🖼 Captures d'écran
+| Route | Page | Contenu |
+|---|---|---|
+| `/` | Accueil | Présentation de la filière, cours du jour, activités de l'année et liens rapides |
+| `/modules` | Modules | Liste des modules avec recherche par nom et filtre par semestre |
+| `/emploi` | Emploi du temps | Grille hebdomadaire des séances par jour et par créneau |
+| `/activites` | Activités | Événements et temps forts de la filière |
+| `/clubs` | Clubs | Clubs étudiants avec bouton d'inscription |
+| `/contact` | Contact | Formulaire de contact contrôlé et coordonnées |
+| `*` | Page introuvable | Message d'erreur et lien vers l'accueil |
 
-### Accueil
-![Accueil](./screenshots/accueil.png)
-
-### Modules (avec recherche et filtre)
-![Modules](./screenshots/modules.png)
-
-### Emploi du temps
-![Emploi du temps](./screenshots/emploi.png)
-
-### Activités
-![Activités](./screenshots/activites.png)
-
-### Clubs
-![Clubs](./screenshots/clubs.png)
-
-### Contact
-![Contact](./screenshots/contact.png)
-
-### Page introuvable (404)
-![404](./screenshots/404.png)
-
----
-
-## 🚀 Démarrage rapide
-
-### Prérequis
-- Node.js ≥ 22.22
-- npm
-
-### Installation et lancement
+## Lancer le projet
 
 ```bash
-# Cloner le dépôt
-git clone https://github.com/MAFKING188/filiere-app.git
-cd filiere-app
-
-# Installer les dépendances
 npm install
-
-# Lancer le serveur de développement (http://localhost:5173)
-npm run dev
+npm run dev        # http://localhost:5173
 ```
 
-### Scripts disponibles
+Autres commandes :
 
-| Commande | Description |
-|----------|-------------|
-| `npm run dev` | Serveur de développement avec rechargement à chaud |
-| `npm run build` | Build de production dans le dossier `dist/` |
-| `npm run preview` | Prévisualisation de la build de production |
-| `npm run lint` | Vérification du code avec oxlint |
+```bash
+npm run build      # génère le dossier dist/
+npm run preview    # prévisualise le build
+npm run lint       # vérifie le code avec oxlint
+```
 
----
+Node.js 22.22 ou plus récent est requis.
 
-## 🛠 Stack technique
+## Technologies
 
-- **React 19** — Bibliothèque d'interface utilisateur
-- **Vite 8** — Outil de build et serveur de développement
-- **React Router 8** — Routage côté client (SPA)
-- **Bootstrap 5.3** — Framework CSS et composants UI
-- **Bootstrap Icons** — Icônes
-- **Source Sans 3** — Police de caractères
-- **oxlint** — Linter
+- React 19
+- Vite 8
+- React Router 8
+- Bootstrap 5.3 et Bootstrap Icons
+- Source Sans 3
 
----
-
-## 📁 Structure du projet
+## Structure
 
 ```
 filiere-app/
-├── public/                # Assets statiques (logo, favicon)
+├── public/              # logo, favicon et icônes
+├── screenshots/         # captures des pages
 ├── src/
-│   ├── App.jsx            # Composant racine + déclarations des routes
-│   ├── main.jsx           # Point d'entrée React + import des styles
-│   ├── index.css          # Variables CSS et styles globaux (couleurs UCA)
-│   ├── vite.config.js     # Configuration Vite
-│   ├── components/        # Composants réutilisables
-│   │   ├── ActiviteLigne.jsx    # Une ligne d'activité (date + type + titre)
-│   │   ├── ClubBloc.jsx         # Bloc club avec bouton d'inscription
-│   │   ├── CoursDuJour.jsx      # Cours du jour (useState, find)
-│   │   ├── Entete.jsx           # En-tête avec logo et nom de filière
-│   │   ├── Footer.jsx           # Pied de page avec coordonnées
-│   │   ├── LienRapide.jsx       # Lien avec icône et compteur
-│   │   ├── ModuleLigne.jsx      # Une ligne du tableau des modules
-│   │   ├── Navbar.jsx           # Menu de navigation réactif
-│   │   ├── Presentation.jsx     # Présentation de la filière
-│   │   └── TitrePage.jsx        # Titre de page + fil d'Ariane
+│   ├── App.jsx          # routes de l'application
+│   ├── main.jsx         # point d'entrée React
+│   ├── index.css        # styles et couleurs du site
+│   ├── components/      # composants réutilisables
+│   │   ├── ActiviteLigne.jsx
+│   │   ├── ClubBloc.jsx
+│   │   ├── CoursDuJour.jsx
+│   │   ├── Entete.jsx
+│   │   ├── Footer.jsx
+│   │   ├── LienRapide.jsx
+│   │   ├── ModuleLigne.jsx
+│   │   ├── Navbar.jsx
+│   │   ├── Presentation.jsx
+│   │   └── TitrePage.jsx
 │   ├── data/
-│   │   └── filiere.js     # Toutes les données de la filière (8 modules, 4 activités, 3 clubs, etc.)
-│   └── pages/             # Pages routées
+│   │   └── filiere.js   # toutes les données de la filière
+│   └── pages/
 │       ├── Accueil.jsx
 │       ├── Activites.jsx
 │       ├── Clubs.jsx
-│       ├── Contact.jsx    # Formulaire contrôlé + validation
+│       ├── Contact.jsx
 │       ├── EmploiDuTemps.jsx
-│       ├── Modules.jsx    # Recherche + filtre par semestre
+│       ├── Modules.jsx
 │       └── PageIntrouvable.jsx
-├── screenshots/           # Captures d'écran des 7 pages
-├── .gitignore
+├── TP9-compte-rendu-Luwi-Mafuleti.html
+├── TP9-compte-rendu-Luwi-Mafuleti.pdf
 ├── package.json
+├── vite.config.js
 └── README.md
 ```
 
----
+## Données
 
-## ✅ Conformité aux exigences du TP9
+`src/data/filiere.js` contient l'objet `filiere` (nom, description, coordonnées) ainsi que les tableaux `modules` (8 modules), `emploiDuTemps`, `clubs` (3 clubs) et `activites` (4 activités). Pour adapter le site à une autre filière, il suffit de modifier ce fichier.
 
-| Exigence du TP | Statut |
-|----------------|--------|
-| 6 pages ouvertes depuis le menu + page 404 | ✅ |
-| Données remplacées par les informations de la filière IRISI | ✅ |
-| Au moins 8 modules avec semestre, volume horaire, description | ✅ (8 modules) |
-| Au moins 4 activités | ✅ (4 activités) |
-| Au moins 3 clubs avec jour de réunion | ✅ (3 clubs) |
-| Recherche et filtre des modules (map/filter) | ✅ |
-| Page Activités avec son propre composant `ActiviteLigne` | ✅ |
-| Formulaire de contact contrôlé avec messages d'erreur/succès | ✅ |
-| Site lisible sur fenêtre étroite (responsive) | ✅ |
-| Aucune erreur console, `npm run build` réussit | ✅ |
-| `npm run lint` sans avertissement | ✅ |
+## Compte rendu
 
----
+Le compte rendu du TP est disponible en PDF (`TP9-compte-rendu-Luwi-Mafuleti.pdf`) et en HTML (`TP9-compte-rendu-Luwi-Mafuleti.html`). Il contient les captures de chaque page et les réponses aux questions 1 à 6.
 
-## 👥 Auteurs
+## Auteur
 
-Projet réalisé dans le cadre du TP 9 de Développement Web Front-End, Filière IRISI, FST Marrakech, 2026–2027.
-
----
-
-## 📄 Licence
-
-Projet académique — usage pédagogique uniquement.
+LUWI Mafuleti — Filière IRISI, FST Marrakech  
+Encadrant : Prof. Abdeslam Rehaimi
