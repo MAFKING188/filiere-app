@@ -34,6 +34,8 @@ function Accueil() {
  nombre={activites.length} lien="/activites" />
  <LienRapide icone="bi-people" texte="Clubs"
  nombre={clubs.length} lien="/clubs" />
+ <LienRapide icone="bi-clock" texte="Total heures"
+ nombre={modules.reduce((t, m) => t + m.heures, 0)} lien="/modules" />
  </div>
  </section>
  </div>

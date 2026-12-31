@@ -25,6 +25,10 @@ export const modules = [
  description: "Processus, mémoire et scripts Linux." },
  { id: 6, nom: "Sécurité informatique", semestre: "S2", heures: 42,
  description: "Menaces, chiffrement et bonnes pratiques." },
+ { id: 7, nom: "Génie logiciel", semestre: "S3", heures: 48,
+ description: "Cycle de développement, tests et qualité." },
+ { id: 8, nom: "Administration réseau", semestre: "S3", heures: 52,
+ description: "Serveurs, virtualisation et services réseau." },
 ];
 export const creneaux = ["08h30 - 10h15", "10h30 - 12h15", "14h30 - 16h15"];
 // Une séance par créneau ; "" signifie que le créneau est libre.
@@ -50,4 +54,6 @@ export const activites = [
  description: "24 heures pour réaliser une application en équipe." },
  { id: 3, titre: "Visite d'entreprise", date: "Avril 2027", type: "Professionnel",
  description: "Rencontre avec des ingénieurs et découverte des métiers." },
+ { id: 4, titre: "Conférence cybersécurité", date: "Mai 2027", type: "Conférence",
+ description: "Intervention d'un expert sur les menaces actuelles et la protection des données." },
 ];
