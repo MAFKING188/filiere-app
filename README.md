@@ -97,6 +97,10 @@ filiere-app/
 
 Le compte rendu du TP est disponible en PDF (`TP9-compte-rendu-Luwi-Mafuleti.pdf`) et en HTML (`TP9-compte-rendu-Luwi-Mafuleti.html`). Il contient les captures de chaque page et les réponses aux questions 1 à 6.
 
+## Quiz React
+
+Un quiz interactif de 50 questions est disponible dans `public/quiz-react.html`. Il peut être ouvert directement dans un navigateur ou via `http://localhost:5173/quiz-react.html` lorsque le serveur de développement tourne.
+
 ## Auteur
 
 LUWI Mafuleti — Filière IRISI, FST Marrakech  
