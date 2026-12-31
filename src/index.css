@@ -1,0 +1,41 @@
+/* ---------- Couleurs du logo de la faculté ---------- */
+:root {
+ --brun: #a34e18; /* couleur principale */
+ --brun-fonce: #7d3a10; /* survol, page active */
+ --brun-clair: #f7ece5; /* cases des travaux pratiques */
+ --gris: #33373b; /* titres, texte, pied de page */
+ --gris-clair: #f4f4f4; /* bandeau des pages */
+}
+body {
+ --bs-body-font-family: "Source Sans 3 Variable", sans-serif;
+ --bs-body-font-size: 1.0625rem;
+ --bs-body-color: var(--gris);
+ --bs-link-color-rgb: 163, 78, 24;
+ --bs-link-hover-color-rgb: 125, 58, 16;
+}
+h1, h2, h3 { font-weight: 600; }
+/* La page occupe au moins tout l'écran : le pied de page reste en bas */
+#root { min-height: 100vh; display: flex; flex-direction: column; }
+.btn-brun {
+ --bs-btn-color: white;
+ --bs-btn-bg: var(--brun);
+ --bs-btn-hover-color: white;
+ --bs-btn-hover-bg: var(--brun-fonce);
+ --bs-btn-active-color: white;
+ --bs-btn-active-bg: var(--brun-fonce);
+}
+/* ---------- En-tête et pied de page ---------- */
+.logo { height: 76px; }
+.menu { background: var(--brun); }
+.menu .navbar-nav .nav-link { color: white; padding: 0.8rem 1.1rem; }
+.menu .nav-link:hover, .menu .nav-link.active { background: var(--brun-fonce); }
+.pied { background: var(--gris); color: white; }
+.pied a { color: white; }
+/* ---------- Pages ---------- */
+.presentation { background: var(--gris); color: white; }
+.titre-page { background: var(--gris-clair); border-bottom: 1px solid #dedede; }
+.tableau { --bs-table-color: var(--gris); }
+.tableau thead th { background: var(--brun); color: white; font-weight: 600; }
+.tableau .tp { background: var(--brun-clair); font-weight: 600; }
+.tableau .libre { color: #6c7278; }
+.date { color: var(--brun); font-weight: 600; }
